@@ -4,12 +4,14 @@ import {TaskService} from '../services/taskService';
 import {Status, Tasks} from '../interfaces/tasks';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {TaskStatusPipe} from '../pipe/task-status-pipe';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-task-list',
   imports: [
     RouterLink,
-    TaskStatusPipe
+    TaskStatusPipe,
+    DatePipe
   ],
   templateUrl: './task-list.html',
   styleUrl: './task-list.css',
@@ -19,6 +21,9 @@ export class TaskList implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   tasks = signal<Tasks[]>([])
+  showConfirmPopup = signal(false);
+  taskToDelete = signal<Tasks | null>(null);
+  selectedFilter = signal<'ALL' | 'PENDING' | 'IN_PROGRESS' | 'DONE'>('ALL');
 
   ngOnInit() {
     this.getTasks()
@@ -31,6 +36,56 @@ export class TaskList implements OnInit {
         next: (tasks: Tasks[]) => this.tasks.set(tasks),
         error: () => console.log('error')
       })
+  }
+
+  filteredTasks(): Tasks[] {
+    const filter = this.selectedFilter();
+    const tasks = this.tasks();
+
+    if (filter === 'ALL') {
+      return tasks;
+    }
+
+    if (filter === 'PENDING') {
+      return tasks.filter(task => task.status === Status.PENDING);
+    }
+
+    if (filter === 'IN_PROGRESS') {
+      return tasks.filter(task => task.status === Status.IN_PROGRESS);
+    }
+
+    if (filter === 'DONE') {
+      return tasks.filter(task => task.status === Status.DONE);
+    }
+
+    return tasks;
+  }
+
+  setFilter(filter: 'ALL' | 'PENDING' | 'IN_PROGRESS' | 'DONE'): void {
+    this.selectedFilter.set(filter);
+  }
+
+  deleteTask(task: Tasks): void {
+    this.taskToDelete.set(task);
+    this.showConfirmPopup.set(true);
+  }
+
+  confirmDelete(): void {
+    const task = this.taskToDelete();
+
+    if (!task) return;
+
+    this.taskService.deleteTask(task.id)
+      .subscribe(() => {
+        this.getTasks();
+        this.showConfirmPopup.set(false);
+        this.taskToDelete.set(null);
+      });
+  }
+
+  cancelDelete(): void {
+    this.showConfirmPopup.set(false);
+    this.taskToDelete.set(null);
   }
 
   startTask (task: Tasks) {
@@ -47,6 +102,10 @@ export class TaskList implements OnInit {
         next: () => this.getTasks(),
         error: () => console.log('error')
       })
+  }
+
+  isDone(task: Tasks): boolean {
+    return task.status === Status.DONE;
   }
 
   getStatusColor (status: Status | undefined) {

@@ -1,12 +1,13 @@
 import {Component, inject} from '@angular/core';
 import {AuthService} from '../../../core/auth/services/auth-service';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Router} from '@angular/router';
+import {Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterModule 
   ],
   templateUrl: './login.html',
   styleUrl: './login.css',
@@ -22,13 +23,16 @@ export class Login {
   })
 
   onSubmit() {
-    const credentials = this.loginForm.getRawValue()
-    this.authService.login(credentials)
-      .subscribe(
-        (next) => {
-          this.router.navigate(['/tasks'])
-        },
-      )
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    const credentials = this.loginForm.getRawValue();
+
+    this.authService.login(credentials).subscribe(() => {
+      this.router.navigate(['/tasks']);
+    });
   }
 
 
