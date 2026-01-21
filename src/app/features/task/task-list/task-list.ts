@@ -19,6 +19,8 @@ export class TaskList implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   tasks = signal<Tasks[]>([])
+  showConfirmPopup = signal(false);
+  taskToDelete = signal<Tasks | null>(null);
 
   ngOnInit() {
     this.getTasks()
@@ -31,6 +33,29 @@ export class TaskList implements OnInit {
         next: (tasks: Tasks[]) => this.tasks.set(tasks),
         error: () => console.log('error')
       })
+  }
+
+  deleteTask(task: Tasks): void {
+    this.taskToDelete.set(task);
+    this.showConfirmPopup.set(true);
+  }
+
+  confirmDelete(): void {
+    const task = this.taskToDelete();
+
+    if (!task) return;
+
+    this.taskService.deleteTask(task.id)
+      .subscribe(() => {
+        this.getTasks();
+        this.showConfirmPopup.set(false);
+        this.taskToDelete.set(null);
+      });
+  }
+
+  cancelDelete(): void {
+    this.showConfirmPopup.set(false);
+    this.taskToDelete.set(null);
   }
 
   startTask (task: Tasks) {
@@ -47,6 +72,10 @@ export class TaskList implements OnInit {
         next: () => this.getTasks(),
         error: () => console.log('error')
       })
+  }
+  
+  isDone(task: Tasks): boolean {
+    return task.status === Status.DONE;
   }
 
   getStatusColor (status: Status | undefined) {
