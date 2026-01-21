@@ -176,41 +176,13 @@
     }
   </ul>
   @if (showConfirmPopup()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-
-      <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
-        <h2 class="text-lg font-semibold text-slate-900">
-          Confirmation de suppression
-        </h2>
-
-        <p class="mt-3 text-sm text-slate-600">
-          Voulez-vous vraiment supprimer la tâche
-          <span class="font-semibold text-indigo-600">
-            "{{ taskToDelete()?.title }}"
-          </span> ?
-        </p>
-
-        <div class="mt-6 flex justify-end gap-3">
-          <!-- ANNULER -->
-          <button
-            type="button"
-            (click)="cancelDelete()"
-            class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
-          >
-            Annuler
-          </button>
-
-          <!-- CONFIRMER -->
-          <button
-            type="button"
-            (click)="confirmDelete()"
-            class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500"
-          >
-            Supprimer
-          </button>
-        </div>
-      </div>
-
-    </div>
+    <app-confirm-popup
+      [title]="'Confirmation de suppression'"
+      [message]="'Voulez-vous vraiment supprimer la tâche <span class=\'font-semibold text-indigo-600\'>\'' + taskToDelete()?.title + '\'</span> ?'"
+      [confirmText]="'Supprimer'"
+      [cancelText]="'Annuler'"
+      (confirm)="confirmDelete()"
+      (cancel)="cancelDelete()"
+    />
   }
 </div>
