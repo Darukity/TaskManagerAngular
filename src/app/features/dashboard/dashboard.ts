@@ -3,6 +3,7 @@ import {TaskService} from '../task/services/taskService';
 import {Tasks, Status} from '../task/interfaces/tasks';
 import {AuthService} from '../../core/auth/services/auth-service';
 import {CommonModule} from '@angular/common';
+import {Role} from '../../core/auth/interfaces/user';
 
 interface DashboardStats {
   totalTasks: number;
@@ -19,7 +20,8 @@ interface DashboardStats {
 })
 export class Dashboard implements OnInit {
   private taskService: TaskService = inject(TaskService);
-  private authService: AuthService = inject(AuthService);
+  protected authService: AuthService = inject(AuthService);
+  protected Role = Role;
 
   stats: WritableSignal<DashboardStats> = signal({
     totalTasks: 0,
