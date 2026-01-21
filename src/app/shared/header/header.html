@@ -24,6 +24,16 @@
           >
             Créer
           </a>
+          <!-- Admin Only Link -->
+          @if (authService.currentUser()?.role === Role.ADMIN) {
+            <a
+              routerLink="/users"
+              routerLinkActive="bg-blue-600"
+              class="rounded-md px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            >
+              Utilisateurs
+            </a>
+          }
         </div>
 
         <!-- User Info & Logout -->

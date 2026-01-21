@@ -5,13 +5,15 @@ import {Status, Tasks} from '../interfaces/tasks';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {TaskStatusPipe} from '../pipe/task-status-pipe';
 import { DatePipe } from '@angular/common';
+import {ConfirmPopup} from '../../../shared/confirm-popup/confirm-popup';
 
 @Component({
   selector: 'app-task-list',
   imports: [
     RouterLink,
     TaskStatusPipe,
-    DatePipe
+    DatePipe,
+    ConfirmPopup
   ],
   templateUrl: './task-list.html',
   styleUrl: './task-list.css',
