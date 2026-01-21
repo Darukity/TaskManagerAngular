@@ -20,3 +20,4 @@ export const routes: Routes = [
   {path: 'edit/:id', component: TaskForm, canActivate: [authGuard]},
   {path: '', redirectTo: '/tasks', pathMatch: 'full'},
 ];
+  

@@ -3,16 +3,7 @@ import {CommonModule} from '@angular/common';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import {AuthService} from '../../../core/auth/services/auth-service';
-
-interface Comment {
-  author: string;
-  message: string;
-  date: string;
-}
-
-type CommentsStorage = {
-  [taskId: number]: Comment[];
-};
+import {Comment, CommentsStorage} from '../interfaces/comments';
 
 @Component({
   selector: 'app-comments-list',
