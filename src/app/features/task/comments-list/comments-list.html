@@ -1,0 +1,60 @@
+<div class="mt-10 border-t border-slate-200 pt-6">
+
+  <h2 class="mb-4 text-lg font-semibold text-slate-900">
+    Commentaires
+  </h2>
+
+  @if (comments().length === 0) {
+    <p class="mb-4 text-sm text-slate-500">
+      Aucun commentaire pour le moment.
+    </p>
+  }
+
+  <ul class="space-y-4">
+    @for (comment of comments(); track $index) {
+      <li class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between text-sm text-slate-500">
+          <span class="font-medium text-slate-700">
+            {{ comment.author }}
+          </span>
+          <span>
+            {{ comment.date | date:'dd/MM/yyyy à HH:mm' }}
+          </span>
+        </div>
+        <p class="mt-2 text-slate-700">
+          {{ comment.message }}
+        </p>
+      </li>
+    }
+  </ul>
+
+  <div class="mt-6">
+    @if (isLoggedIn()) {
+      <form [formGroup]="commentForm" (ngSubmit)="submit()" class="flex gap-3">
+        <input
+          type="text"
+          formControlName="message"
+          placeholder="Ajouter un commentaire..."
+          class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm
+                 focus:border-indigo-500 focus:outline-none focus:ring-2
+                 focus:ring-indigo-500/30" />
+
+        <button
+          type="submit"
+          [disabled]="commentForm.invalid"
+          class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold
+                 text-white hover:bg-indigo-500 disabled:opacity-50">
+          Envoyer
+        </button>
+      </form>
+    } @else {
+      <p class="text-sm text-slate-600">
+        <a routerLink="/login" class="font-medium text-indigo-600 hover:underline">
+          Connectez-vous
+        </a>
+        pour ajouter un commentaire.
+      </p>
+    }
+  </div>
+
+</div>
